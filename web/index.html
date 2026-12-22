@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Invoice Intelligence</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Invoice Intelligence home"><span class="brand-mark">ii</span><span>Invoice Intelligence</span></a>
+      <div class="top-meta"><span class="status-dot"></span> Private workspace</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">DOCUMENT UNDERSTANDING</p>
+        <h1>Make every invoice <span>understandable.</span></h1>
+        <p class="hero-copy">Extract what matters, inspect the evidence, and ask questions in plain English.</p>
+      </section>
+
+      <section class="workspace-grid" aria-label="Invoice workspace">
+        <div class="left-column">
+          <section class="panel upload-panel">
+            <div class="section-heading"><div><p class="eyebrow">STEP 01</p><h2>Upload a document</h2></div><span class="step-number">01</span></div>
+            <label class="dropzone" id="dropzone" for="file-input">
+              <input id="file-input" type="file" accept="application/pdf,.pdf">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong id="file-title">Drop your invoice PDF here</strong>
+              <span id="file-subtitle">or browse files · PDF · up to 15 MiB</span>
+            </label>
+            <div class="field-block">
+              <label for="requested-fields">What should be extracted?</label>
+              <textarea id="requested-fields" rows="5" spellcheck="false">Vendor name, vendor GSTIN / tax ID, customer name, customer GSTIN / tax ID, invoice number, invoice date, payment due date, purchase order number, currency, subtotal before tax, tax breakdown by type and rate, discounts and credits, total amount due / outstanding balance, payment terms and payment instructions</textarea>
+              <p class="help">Separate fields with commas. Add any field specific to your workflow.</p>
+            </div>
+            <div class="field-block">
+              <label for="instructions">Additional instructions <span class="optional">Optional</span></label>
+              <textarea id="instructions" rows="2" placeholder="Example: Use the supplier's registered legal name. Identify CGST and SGST separately."></textarea>
+            </div>
+            <button class="primary-button" id="analyze-button" disabled><span>Analyze invoice</span><span aria-hidden="true">→</span></button>
+            <p class="notice" id="upload-notice">Your PDF is sent to the configured Claude endpoint for processing, stored temporarily on the server, and deleted when its session expires.</p>
+          </section>
+
+          <section class="panel results-panel" id="results-panel" hidden>
+            <div class="section-heading"><div><p class="eyebrow">STEP 02</p><h2>Extraction results</h2></div><div class="result-actions"><button class="ghost-button" id="export-csv" disabled>Export CSV</button><button class="ghost-button" id="export-json" disabled>Export JSON</button></div></div>
+            <div id="summary" class="summary"></div>
+            <div id="fields-list" class="fields-list"></div>
+            <div id="line-items-section" class="table-section" hidden><h3>Line items</h3><div class="table-scroll"><table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Tax</th><th>Total</th><th>Source</th></tr></thead><tbody id="line-items"></tbody></table></div></div>
+            <div id="checks-section" class="checks-section"></div>
+            <p class="footnote">Confidence scores are model estimates, not verified probabilities. Review key financial values against the original PDF.</p>
+          </section>
+        </div>
+
+        <aside class="panel assistant-panel">
+          <div class="section-heading"><div><p class="eyebrow">DOCUMENT ASSISTANT</p><h2>Ask your invoice</h2></div><span class="assistant-icon">✳</span></div>
+          <p class="assistant-intro">Ask follow-up questions about the uploaded document. The assistant uses the PDF as its source.</p>
+          <div class="suggestions" id="suggestions">
+            <button type="button" data-question="Summarize this invoice and its payment terms.">Summarize this invoice</button>
+            <button type="button" data-question="Explain the tax breakdown and check whether the amounts reconcile.">Check tax calculations</button>
+            <button type="button" data-question="Who issued this invoice, who must pay it, and when is payment due?">Who pays, and when?</button>
+          </div>
+          <div class="chat-log" id="chat-log" aria-live="polite">
+            <div class="empty-chat"><span>✳</span><strong>Your document assistant is ready</strong><p>Upload an invoice to start asking questions.</p></div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" rows="2" placeholder="Ask anything about this invoice…" disabled></textarea>
+            <button type="submit" id="send-button" disabled aria-label="Send message">↑</button>
+          </form>
+          <p class="chat-footnote">Answers are AI-generated. Verify important details before taking action.</p>
+        </aside>
+      </section>
+      <p class="global-status" id="global-status" role="status" aria-live="polite"></p>
+    </main>
+    <footer><span>Invoice Intelligence</span><span>AI-powered document understanding</span></footer>
+  </div>
+</body>
+</html>

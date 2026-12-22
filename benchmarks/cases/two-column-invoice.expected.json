@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "vendor name": "Harbor Lantern Studio Ltd",
+    "vendor VAT number": "GB 812 3456 78",
+    "customer name": "Blue Meadow Library",
+    "invoice number": "HL-8092",
+    "invoice date": "2026-11-18",
+    "payment due date": "2026-12-18",
+    "purchase order number": "BML-PO-771",
+    "currency": "GBP",
+    "subtotal": "300.00",
+    "VAT": "0.00",
+    "payment received": "90.00",
+    "total amount due": "210.00"
+  },
+  "instructions": "Do not mistake the payment processor, Example Processing Ltd, for the seller. The amount due is the outstanding balance."
+}

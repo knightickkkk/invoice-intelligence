@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "vendor name": "Aster Components & Automation",
+    "vendor GSTIN": "27AAGFA7788K1Z4",
+    "customer name": "Pioneer Industrial Systems",
+    "invoice number": "AC-7781",
+    "invoice date": "2026-12-22",
+    "payment due date": "2027-01-21",
+    "purchase order number": "PO/MH/8812",
+    "currency": "INR",
+    "taxable value": "18000.00",
+    "IGST": "3240.00",
+    "total amount due": "21240.00"
+  },
+  "instructions": "This PDF is an image-only scan. Read the printed page visually; do not assume a text layer exists."
+}

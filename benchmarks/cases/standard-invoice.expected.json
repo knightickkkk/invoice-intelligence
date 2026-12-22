@@ -1,0 +1,18 @@
+{
+  "fields": {
+    "vendor name": "Meridian Office Supplies Pvt Ltd",
+    "vendor GSTIN": "29AABCM1234F1Z5",
+    "customer name": "Cedar Analytics Pvt Ltd",
+    "customer GSTIN": "29AAEPC1234M1Z8",
+    "invoice number": "MOS-2026-044",
+    "invoice date": "2026-12-18",
+    "payment due date": "2027-01-17",
+    "purchase order number": "PO-45218",
+    "currency": "INR",
+    "subtotal": "52000.00",
+    "CGST": "4680.00",
+    "SGST": "4680.00",
+    "total amount due": "51360.00"
+  },
+  "instructions": "The balance due is after an advance payment. Do not return the gross invoice total as the amount due."
+}
